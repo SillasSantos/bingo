@@ -1,0 +1,302 @@
+/* TEMA BASE (escuro) */
+body {
+  font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to right, #272726, #272626);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden; /* Evita barras de rolagem durante a animação inicial */
+}
+
+/* Botão de tema */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  z-index: 999;
+}
+
+.logo {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 250px;
+  height: auto;
+  filter: drop-shadow(0 0 6px #fff3);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 20px;
+  text-align: center;
+}
+
+
+/* titulo */
+h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff;
+  text-shadow: 0 0 10px #000000;
+}
+
+#currentCall {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 2px;
+  background-color: #272626;
+  padding: 10px 20px;
+  border-radius: 12px;
+}
+
+#restartBtn {
+  padding: 12px 28px;
+  font-size: 1.2rem;
+  background-color: #272626;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 1px;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+#restartBtn:hover {
+  background-color: #111;
+  box-shadow: 0 0 20px #00000055;
+}
+
+/* tabela */
+.board { 
+  background-color: #3b3a3a;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px #272626;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: fit-content;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 2rem;
+  width: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+/* Célula com efeito vidro */
+.cell {
+  width: 100px;
+  height: 100px;
+  line-height: 100px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 2rem;
+  cursor: pointer;
+  user-select: none;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Hover apenas quando não está selecionado */
+.cell:not(.called):hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+/* Célula chamada */
+.called {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Hover mesmo após chamada */
+.cell.called:hover {
+  background-color: #f0f0f0;
+  transform: scale(1.05);
+  box-shadow: 0 0 12px #00000044;
+}
+
+/* TEMA CLARO */
+body.light {
+  background: linear-gradient(to right, #f5f5f5, #ffffff);
+  color: #111;
+}
+
+body.light .logo {
+  filter: drop-shadow(0 0 4px #00000033);
+}
+
+body.light h1 {
+  color: #1042ad;
+  text-shadow: none;
+}
+
+body.light #currentCall {
+  background-color: #ffffff;
+  color: #000;
+}
+
+body.light .board {
+  background-color: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+body.light .label {
+  color: #000;
+}
+
+/* Célula clara com vidro */
+body.light .cell {
+  background: rgba(255, 255, 255, 0.4);
+  color: #000;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+body.light .cell:hover {
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+body.light .called {
+  background-color: #1042ad;
+  color: #fff;
+  box-shadow: 0 0 16px #1042ad;
+}
+
+body.light #restartBtn {
+  background-color: #ffffff;
+  color: #000;
+}
+
+body.light #restartBtn:hover {
+  background-color: #eeeeee;
+}
+
+body.light .theme-toggle {
+  color: #000;
+}
+
+/* --- NOVAS ANIMAÇÕES --- */
+
+/* Animação para a CÉLULA que acabou de ser chamada */
+@keyframes pulse-glow {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 12px #00000044;
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #ffffff88;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 12px #00000044;
+  }
+}
+.cell-animation {
+  animation: pulse-glow 0.6s ease-in-out;
+}
+/* No tema claro, o brilho da animação será diferente */
+body.light .cell-animation {
+   box-shadow: 0 0 25px #1042ad;
+   animation: pulse-glow-light 0.6s ease-in-out;
+}
+@keyframes pulse-glow-light {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 16px #1042ad66;
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px #1042ad;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 16px #1042ad66;
+  }
+}
+
+/* Animação para o NÚMERO ATUAL no topo */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.new-call-animation {
+  animation: fade-in-up 0.4s ease-out;
+}
+
+/* Animação para a ENTRADA DAS CÉLULAS no carregamento */
+@keyframes cell-load-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.cell-on-load {
+  /* Começa invisível para a animação funcionar */
+  opacity: 0; 
+  /* 'forwards' mantém o estado final da animação (visível) */
+  animation: cell-load-in 0.5s ease-out forwards; 
+}
+
+/* NOVA ANIMAÇÃO PARA O RESET */
+@keyframes fade-out-down {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.cell-reset-animation {
+  /* 'forwards' é importante para manter o estado final (invisível) */
+  animation: fade-out-down 0.3s ease-in forwards;
+}
